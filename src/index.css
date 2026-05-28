@@ -1,0 +1,413 @@
+@import "tailwindcss";
+
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #101820;
+  background: #f6f1e8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-bg: #f6f1e8;
+  --color-bg-secondary: #e8ddc8;
+  --color-bg-deep: #fbf8f1;
+  --color-surface: rgba(255, 255, 255, 0.62);
+  --color-surface-strong: rgba(255, 255, 255, 0.78);
+  --color-surface-soft: rgba(255, 255, 255, 0.38);
+  --color-border: rgba(16, 24, 32, 0.1);
+  --color-text-primary: #101820;
+  --color-text-secondary: #5f6769;
+  --color-text-muted: #8a8175;
+  --color-primary: #4f6f52;
+  --color-primary-base: #4f6f52;
+  --color-primary-hover: #405c43;
+  --color-primary-active: #334a36;
+  --color-secondary: #a9823a;
+  --color-success: #4f6f52;
+  --color-warning: #a9823a;
+  --color-danger: #b85c4a;
+  --page-bg:
+    radial-gradient(circle at 12% 8%, rgba(111, 143, 114, 0.16), transparent 30%),
+    radial-gradient(circle at 88% 10%, rgba(200, 169, 106, 0.12), transparent 26%),
+    linear-gradient(135deg, #f6f1e8 0%, #e8ddc8 48%, #fbf8f1 100%);
+  --surface: var(--color-surface);
+  --surface-strong: var(--color-surface-strong);
+  --surface-soft: var(--color-surface-soft);
+  --border: var(--color-border);
+  --border-strong: color-mix(in srgb, var(--color-primary), transparent 60%);
+  --text: var(--color-text-primary);
+  --muted: var(--color-text-secondary);
+  --faint: var(--color-text-muted);
+  --primary: var(--color-primary);
+  --primary-strong: var(--color-primary-hover);
+  --accent: var(--color-secondary);
+  --danger: var(--color-danger);
+  --warning: var(--color-warning);
+  --shadow: 0 18px 42px rgba(16, 24, 32, 0.1);
+  --shadow-soft: 8px 8px 24px rgba(16, 24, 32, 0.08), -8px -8px 24px rgba(255, 255, 255, 0.58);
+}
+
+.dark {
+  color: #f6f1e8;
+  background: #101820;
+
+  --color-bg: #101820;
+  --color-bg-secondary: #12313f;
+  --color-bg-deep: #081115;
+  --color-surface: rgba(255, 255, 255, 0.065);
+  --color-surface-strong: rgba(255, 255, 255, 0.095);
+  --color-surface-soft: rgba(255, 255, 255, 0.055);
+  --color-border: rgba(232, 221, 200, 0.14);
+  --color-text-primary: #f6f1e8;
+  --color-text-secondary: #c9c2b5;
+  --color-text-muted: #8e918c;
+  --color-primary: #6f8f72;
+  --color-primary-base: #6f8f72;
+  --color-primary-hover: #7fa582;
+  --color-primary-active: #4f6f52;
+  --color-secondary: #c8a96a;
+  --color-success: #6f8f72;
+  --color-warning: #c8a96a;
+  --color-danger: #d87c68;
+  --page-bg:
+    radial-gradient(circle at 12% 8%, rgba(111, 143, 114, 0.16), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(200, 169, 106, 0.1), transparent 26%),
+    linear-gradient(135deg, #101820 0%, #12313f 48%, #081115 100%);
+  --surface: var(--color-surface);
+  --surface-strong: var(--color-surface-strong);
+  --surface-soft: var(--color-surface-soft);
+  --border: var(--color-border);
+  --border-strong: color-mix(in srgb, var(--color-primary), transparent 52%);
+  --text: var(--color-text-primary);
+  --muted: var(--color-text-secondary);
+  --faint: var(--color-text-muted);
+  --primary: var(--color-primary);
+  --primary-strong: var(--color-primary-hover);
+  --accent: var(--color-secondary);
+  --danger: var(--color-danger);
+  --warning: var(--color-warning);
+  --shadow: 0 18px 42px rgba(0, 0, 0, 0.26);
+  --shadow-soft: 8px 8px 24px rgba(0, 0, 0, 0.22), -8px -8px 24px rgba(232, 221, 200, 0.025);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+input,
+select {
+  color: var(--text);
+}
+
+input::placeholder {
+  color: var(--faint);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input[type="date"] {
+  color-scheme: light dark;
+}
+
+select option {
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary), transparent 72%);
+  color: var(--text);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--primary), transparent 45%) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary), transparent 45%);
+  background-clip: padding-box;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: 0 0 0 1000px color-mix(in srgb, var(--surface-strong), transparent 8%) inset;
+  transition: background-color 9999s ease-out;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text);
+  transition:
+    background 240ms ease,
+    color 240ms ease;
+}
+
+.glass-page {
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+.text-primary {
+  color: var(--text);
+}
+
+.text-secondary {
+  color: var(--muted);
+}
+
+.text-faint {
+  color: var(--faint);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.text-success {
+  color: var(--color-success);
+}
+
+.text-danger {
+  color: var(--color-danger);
+}
+
+.text-warning {
+  color: var(--color-warning);
+}
+
+.bg-success-soft {
+  background: color-mix(in srgb, var(--color-success), transparent 88%);
+}
+
+.bg-danger-soft {
+  background: color-mix(in srgb, var(--color-danger), transparent 88%);
+}
+
+.bg-warning-soft {
+  background: color-mix(in srgb, var(--color-warning), transparent 88%);
+}
+
+.brand-mark {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-active));
+  box-shadow: 0 16px 32px color-mix(in srgb, var(--color-primary), transparent 78%);
+}
+
+.modal-backdrop {
+  background: color-mix(in srgb, var(--color-bg-deep), #000 58%);
+}
+
+.glass-panel,
+.glass-card,
+.glass-input,
+.glass-modal {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+}
+
+.glass-panel {
+  border-radius: 24px;
+}
+
+.glass-card {
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.glass-card-hover {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 18px 46px color-mix(in srgb, var(--color-bg-secondary), #000 14%);
+}
+
+.dark .glass-card-hover:hover {
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.3);
+}
+
+.glass-input {
+  background: var(--surface-soft);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.glass-input:focus,
+.glass-input:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary), transparent 78%);
+  outline: none;
+}
+
+.glass-popover {
+  background: color-mix(in srgb, var(--surface-strong), var(--text) 3%);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+.dark .glass-popover {
+  background: rgba(16, 24, 32, 0.94);
+}
+
+.glass-button-primary {
+  border-radius: 14px;
+  background: var(--color-primary);
+  color: #f6f1e8;
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--color-primary), transparent 78%);
+}
+
+.glass-button-primary:hover {
+  transform: translateY(-1px);
+  background: var(--color-primary-hover);
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--color-primary), transparent 74%);
+}
+
+.glass-button-primary:active {
+  background: var(--color-primary-active);
+}
+
+.glass-button-secondary {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  color: var(--text);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-button-secondary:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.glass-button-danger {
+  border: 1px solid color-mix(in srgb, var(--color-danger), transparent 72%);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-danger), transparent 89%);
+  color: var(--danger);
+}
+
+.glass-button-danger:hover {
+  background: color-mix(in srgb, var(--color-danger), transparent 82%);
+}
+
+.icon-tile {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  color: var(--primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.active-card {
+  border-color: var(--color-primary);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary), transparent 84%), var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary), transparent 88%), var(--shadow);
+}
+
+.glass-divider {
+  border-color: color-mix(in srgb, var(--border), transparent 28%);
+}
+
+.chart-tooltip {
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  background: var(--surface-strong) !important;
+  box-shadow: var(--shadow) !important;
+  color: var(--text) !important;
+  backdrop-filter: blur(18px);
+}
+
+.recharts-text {
+  fill: var(--muted);
+}
+
+.recharts-default-tooltip {
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  background: var(--surface-strong) !important;
+  box-shadow: var(--shadow) !important;
+  color: var(--text) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.recharts-tooltip-label,
+.recharts-tooltip-item {
+  color: var(--text) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
