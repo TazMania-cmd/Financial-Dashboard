@@ -34,22 +34,42 @@ type Props = {
 };
 
 export function Filters({ filters, onChange, onReset }: Props) {
+  const activeFilterCount = [
+    filters.month,
+    filters.category,
+    filters.paymentMethod,
+    filters.startDate,
+    filters.endDate,
+    filters.minAmount,
+    filters.maxAmount,
+  ].filter(Boolean).length;
+
   return (
-    <section className="glass-panel relative z-40 overflow-visible p-5">
-      <div className="mb-4 flex items-center justify-between gap-3">
+    <section className="glass-panel relative z-40 overflow-visible p-4 sm:p-5" aria-labelledby="filters-title">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="icon-tile h-9 w-9">
             <Filter size={18} />
           </span>
-          <h2 className="text-lg font-semibold text-primary">Filtros</h2>
+          <div>
+            <h2 id="filters-title" className="text-lg font-semibold text-primary">
+              Filtros
+            </h2>
+            <p className="text-sm text-secondary">{activeFilterCount} filtro(s) ativos.</p>
+          </div>
         </div>
-        <button type="button" onClick={onReset} className="glass-button-secondary inline-flex h-10 items-center gap-2 px-3 text-sm font-medium">
+        <button
+          type="button"
+          onClick={onReset}
+          className="glass-button-secondary inline-flex h-10 items-center gap-2 px-3 text-sm font-semibold"
+          aria-label="Limpar filtros de despesas"
+        >
           <RotateCcw size={16} />
           Limpar
         </button>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <CustomSelect label="Mês" value={filters.month} options={monthOptions} onChange={(month) => onChange({ ...filters, month })} />
         <CustomSelect label="Categoria" value={filters.category} options={categoryOptions} onChange={(category) => onChange({ ...filters, category })} />
         <CustomSelect
@@ -59,11 +79,13 @@ export function Filters({ filters, onChange, onReset }: Props) {
           onChange={(paymentMethod) => onChange({ ...filters, paymentMethod })}
         />
         <CustomDatePicker label="Início" value={filters.startDate} onChange={(startDate) => onChange({ ...filters, startDate })} />
+        <CustomDatePicker label="Fim" value={filters.endDate} onChange={(endDate) => onChange({ ...filters, endDate })} />
         <label className="grid gap-2 text-sm font-medium text-secondary">
           Valor min.
-          <div className="glass-input flex h-10 overflow-hidden">
+          <div className="glass-input flex h-11 overflow-hidden">
             <span className="grid w-11 place-items-center border-r glass-divider text-sm font-semibold text-secondary">R$</span>
             <input
+              aria-label="Valor mínimo"
               inputMode="decimal"
               type="text"
               value={filters.minAmount}
@@ -76,9 +98,10 @@ export function Filters({ filters, onChange, onReset }: Props) {
         </label>
         <label className="grid gap-2 text-sm font-medium text-secondary">
           Valor max.
-          <div className="glass-input flex h-10 overflow-hidden">
+          <div className="glass-input flex h-11 overflow-hidden">
             <span className="grid w-11 place-items-center border-r glass-divider text-sm font-semibold text-secondary">R$</span>
             <input
+              aria-label="Valor máximo"
               inputMode="decimal"
               type="text"
               value={filters.maxAmount}
@@ -89,10 +112,6 @@ export function Filters({ filters, onChange, onReset }: Props) {
             />
           </div>
         </label>
-      </div>
-
-      <div className="mt-3 sm:max-w-xs">
-        <CustomDatePicker label="Fim" value={filters.endDate} onChange={(endDate) => onChange({ ...filters, endDate })} />
       </div>
     </section>
   );

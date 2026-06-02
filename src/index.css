@@ -3,35 +3,32 @@
 :root {
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #101820;
-  background: #f6f1e8;
+  color: #14201b;
+  background: #f7faf7;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --color-bg: #f6f1e8;
-  --color-bg-secondary: #e8ddc8;
-  --color-bg-deep: #fbf8f1;
-  --color-surface: rgba(255, 255, 255, 0.62);
-  --color-surface-strong: rgba(255, 255, 255, 0.78);
-  --color-surface-soft: rgba(255, 255, 255, 0.38);
-  --color-border: rgba(16, 24, 32, 0.1);
-  --color-text-primary: #101820;
-  --color-text-secondary: #5f6769;
-  --color-text-muted: #8a8175;
-  --color-primary: #4f6f52;
-  --color-primary-base: #4f6f52;
-  --color-primary-hover: #405c43;
-  --color-primary-active: #334a36;
-  --color-secondary: #a9823a;
-  --color-success: #4f6f52;
-  --color-warning: #a9823a;
-  --color-danger: #b85c4a;
-  --page-bg:
-    radial-gradient(circle at 12% 8%, rgba(111, 143, 114, 0.16), transparent 30%),
-    radial-gradient(circle at 88% 10%, rgba(200, 169, 106, 0.12), transparent 26%),
-    linear-gradient(135deg, #f6f1e8 0%, #e8ddc8 48%, #fbf8f1 100%);
+  --color-bg: #f7faf7;
+  --color-bg-secondary: #e8f0ec;
+  --color-bg-deep: #ffffff;
+  --color-surface: rgba(255, 255, 255, 0.82);
+  --color-surface-strong: rgba(255, 255, 255, 0.94);
+  --color-surface-soft: rgba(255, 255, 255, 0.58);
+  --color-border: rgba(20, 32, 27, 0.1);
+  --color-text-primary: #14201b;
+  --color-text-secondary: #62706a;
+  --color-text-muted: #8c9892;
+  --color-primary: #2f6b57;
+  --color-primary-base: #2f6b57;
+  --color-primary-hover: #265745;
+  --color-primary-active: #1f4638;
+  --color-secondary: #b36b2c;
+  --color-success: #2f6b57;
+  --color-warning: #b36b2c;
+  --color-danger: #b44545;
+  --page-bg: linear-gradient(180deg, #f7faf7 0%, #eef5f1 42%, #ffffff 100%);
   --surface: var(--color-surface);
   --surface-strong: var(--color-surface-strong);
   --surface-soft: var(--color-surface-soft);
@@ -45,36 +42,33 @@
   --accent: var(--color-secondary);
   --danger: var(--color-danger);
   --warning: var(--color-warning);
-  --shadow: 0 18px 42px rgba(16, 24, 32, 0.1);
-  --shadow-soft: 8px 8px 24px rgba(16, 24, 32, 0.08), -8px -8px 24px rgba(255, 255, 255, 0.58);
+  --shadow: 0 18px 48px rgba(20, 32, 27, 0.08);
+  --shadow-soft: 0 12px 28px rgba(20, 32, 27, 0.07);
 }
 
 .dark {
-  color: #f6f1e8;
-  background: #101820;
+  color: #f4f8f6;
+  background: #0d1b1e;
 
-  --color-bg: #101820;
-  --color-bg-secondary: #12313f;
-  --color-bg-deep: #081115;
-  --color-surface: rgba(255, 255, 255, 0.065);
-  --color-surface-strong: rgba(255, 255, 255, 0.095);
-  --color-surface-soft: rgba(255, 255, 255, 0.055);
-  --color-border: rgba(232, 221, 200, 0.14);
-  --color-text-primary: #f6f1e8;
-  --color-text-secondary: #c9c2b5;
-  --color-text-muted: #8e918c;
-  --color-primary: #6f8f72;
-  --color-primary-base: #6f8f72;
-  --color-primary-hover: #7fa582;
-  --color-primary-active: #4f6f52;
-  --color-secondary: #c8a96a;
-  --color-success: #6f8f72;
-  --color-warning: #c8a96a;
-  --color-danger: #d87c68;
-  --page-bg:
-    radial-gradient(circle at 12% 8%, rgba(111, 143, 114, 0.16), transparent 28%),
-    radial-gradient(circle at 88% 12%, rgba(200, 169, 106, 0.1), transparent 26%),
-    linear-gradient(135deg, #101820 0%, #12313f 48%, #081115 100%);
+  --color-bg: #0d1b1e;
+  --color-bg-secondary: #12282b;
+  --color-bg-deep: #071113;
+  --color-surface: rgba(255, 255, 255, 0.075);
+  --color-surface-strong: rgba(255, 255, 255, 0.12);
+  --color-surface-soft: rgba(255, 255, 255, 0.06);
+  --color-border: rgba(244, 248, 246, 0.13);
+  --color-text-primary: #f4f8f6;
+  --color-text-secondary: #b8c5bf;
+  --color-text-muted: #80908a;
+  --color-primary: #65b891;
+  --color-primary-base: #65b891;
+  --color-primary-hover: #7cc9a5;
+  --color-primary-active: #4c9f78;
+  --color-secondary: #d19a52;
+  --color-success: #65b891;
+  --color-warning: #d19a52;
+  --color-danger: #eb7b75;
+  --page-bg: linear-gradient(180deg, #0d1b1e 0%, #12282b 48%, #071113 100%);
   --surface: var(--color-surface);
   --surface-strong: var(--color-surface-strong);
   --surface-soft: var(--color-surface-soft);
@@ -88,8 +82,8 @@
   --accent: var(--color-secondary);
   --danger: var(--color-danger);
   --warning: var(--color-warning);
-  --shadow: 0 18px 42px rgba(0, 0, 0, 0.26);
-  --shadow-soft: 8px 8px 24px rgba(0, 0, 0, 0.22), -8px -8px 24px rgba(232, 221, 200, 0.025);
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.26);
+  --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.22);
 }
 
 * {
@@ -120,6 +114,13 @@ button {
     background-color 180ms ease,
     border-color 180ms ease,
     color 180ms ease;
+}
+
+button:focus-visible,
+input:focus-visible,
+[role="option"]:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary), transparent 58%);
+  outline-offset: 3px;
 }
 
 button:active {
@@ -232,6 +233,38 @@ input:-webkit-autofill:focus {
   color: var(--color-warning);
 }
 
+.money-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.metric-card {
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.metric-card-primary {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-primary), transparent 88%), transparent 58%),
+    var(--surface);
+}
+
+.finance-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--muted);
+}
+
 .bg-success-soft {
   background: color-mix(in srgb, var(--color-success), transparent 88%);
 }
@@ -247,6 +280,85 @@ input:-webkit-autofill:focus {
 .brand-mark {
   background: linear-gradient(135deg, var(--color-primary), var(--color-primary-active));
   box-shadow: 0 16px 32px color-mix(in srgb, var(--color-primary), transparent 78%);
+}
+
+.overview-panel {
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-primary), transparent 90%), transparent 42%),
+    var(--surface-strong);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+}
+
+.insight-meter {
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface-soft), var(--text) 5%);
+}
+
+.insight-meter span {
+  display: block;
+  height: 100%;
+  min-width: 0.25rem;
+  border-radius: inherit;
+  transition: width 240ms ease;
+}
+
+.insight-stat {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  padding: 0.85rem;
+}
+
+.insight-stat dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.insight-stat dd {
+  margin-top: 0.35rem;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.insight-side {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 1rem;
+}
+
+.insight-row {
+  display: grid;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+}
+
+.insight-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.insight-row span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.insight-row strong {
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.35;
 }
 
 .modal-backdrop {
@@ -370,6 +482,37 @@ input:-webkit-autofill:focus {
   border-color: var(--color-primary);
   background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary), transparent 84%), var(--surface));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary), transparent 88%), var(--shadow);
+}
+
+.table-row {
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.table-row:hover {
+  background: color-mix(in srgb, var(--surface-strong), var(--color-primary) 4%);
+}
+
+.loading-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+
+.loading-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface-strong), white 28%), transparent);
+  animation: shimmer 1.35s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 .glass-divider {

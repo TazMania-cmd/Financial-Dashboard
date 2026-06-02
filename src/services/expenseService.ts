@@ -71,7 +71,12 @@ function loadLocalExpenses() {
     return mockExpenses;
   }
 
-  return JSON.parse(stored) as Expense[];
+  try {
+    return normalizeExpenses(JSON.parse(stored) as Expense[]);
+  } catch {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(mockExpenses));
+    return mockExpenses;
+  }
 }
 
 function saveLocalExpenses(expenses: Expense[]) {

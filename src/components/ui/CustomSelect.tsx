@@ -66,6 +66,7 @@ export function CustomSelect({ label, value, options, onChange, placeholder = 'S
         onKeyDown={handleKeyDown}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-controls={`${id}-listbox`}
         className="glass-input flex h-11 w-full items-center justify-between gap-3 px-3 text-left outline-none disabled:cursor-not-allowed disabled:opacity-60"
       >
         <span className={selectedOption ? 'truncate text-primary' : 'truncate text-faint'}>{selectedOption?.label ?? placeholder}</span>
@@ -75,6 +76,7 @@ export function CustomSelect({ label, value, options, onChange, placeholder = 'S
 
       {isOpen && (
         <div
+          id={`${id}-listbox`}
           role="listbox"
           aria-labelledby={id}
           className="glass-modal glass-popover absolute left-0 right-0 top-[calc(100%+0.35rem)] z-[1001] max-h-64 overflow-auto rounded-2xl p-1"

@@ -1,5 +1,5 @@
 import { Save, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { Expense, ExpenseInput } from '../types/expense';
 import { formatCurrencyInput, parseCurrencyInput, sanitizeCurrencyInput } from '../utils/currencyInput';
 import { CustomDatePicker } from './ui/CustomDatePicker';
@@ -39,24 +39,20 @@ const initialForm: ExpenseInput = {
 };
 
 export function ExpenseForm({ editingExpense, onCancel, onSubmit }: Props) {
-  const [form, setForm] = useState<ExpenseInput>(initialForm);
-  const [amountText, setAmountText] = useState(formatCurrencyInput(initialForm.amount));
-  const [isSaving, setIsSaving] = useState(false);
-
-  useEffect(() => {
-    if (editingExpense) {
-      setForm({
+  const startingForm: ExpenseInput = editingExpense
+    ? {
         description: editingExpense.description,
         amount: editingExpense.amount,
         category: editingExpense.category,
         payment_method: editingExpense.payment_method,
         expense_date: editingExpense.expense_date,
         notes: editingExpense.notes ?? '',
-      });
-      setAmountText(formatCurrencyInput(editingExpense.amount));
-      return;
-    }
-  }, [editingExpense]);
+      }
+    : initialForm;
+  const [form, setForm] = useState<ExpenseInput>(startingForm);
+  const [amountText, setAmountText] = useState(formatCurrencyInput(startingForm.amount));
+  const [amountError, setAmountError] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
 
   function clearForm() {
     setForm({
@@ -67,6 +63,7 @@ export function ExpenseForm({ editingExpense, onCancel, onSubmit }: Props) {
       notes: '',
     });
     setAmountText('');
+    setAmountError('');
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -74,10 +71,11 @@ export function ExpenseForm({ editingExpense, onCancel, onSubmit }: Props) {
     const parsedAmount = parseCurrencyInput(amountText);
 
     if (parsedAmount <= 0) {
-      setAmountText('');
+      setAmountError('Informe um valor maior que zero.');
       return;
     }
 
+    setAmountError('');
     setIsSaving(true);
 
     try {
@@ -129,6 +127,8 @@ export function ExpenseForm({ editingExpense, onCancel, onSubmit }: Props) {
             </span>
             <input
               required
+              aria-invalid={Boolean(amountError)}
+              aria-describedby={amountError ? 'expense-amount-error' : undefined}
               inputMode="decimal"
               type="text"
               value={amountText}
@@ -136,12 +136,18 @@ export function ExpenseForm({ editingExpense, onCancel, onSubmit }: Props) {
               onChange={(event) => {
                 const nextAmountText = sanitizeCurrencyInput(event.target.value);
                 setAmountText(nextAmountText);
+                if (amountError) setAmountError('');
                 setForm({ ...form, amount: parseCurrencyInput(nextAmountText) });
               }}
               className="min-w-0 flex-1 bg-transparent px-3 outline-none"
               placeholder="99,90"
             />
           </div>
+          {amountError && (
+            <span id="expense-amount-error" className="text-xs font-medium text-danger">
+              {amountError}
+            </span>
+          )}
         </label>
         <CustomSelect label="Categoria" value={form.category} options={categoryOptions} onChange={(category) => setForm({ ...form, category })} />
         <CustomSelect

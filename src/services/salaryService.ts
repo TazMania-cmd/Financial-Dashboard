@@ -5,7 +5,15 @@ const STORAGE_KEY = 'financeboard-salaries';
 
 function loadLocalSalaries() {
   const stored = localStorage.getItem(STORAGE_KEY);
-  return stored ? (JSON.parse(stored) as Salary[]) : [];
+
+  if (!stored) return [];
+
+  try {
+    return (JSON.parse(stored) as Salary[]).map(normalizeSalary);
+  } catch {
+    localStorage.removeItem(STORAGE_KEY);
+    return [];
+  }
 }
 
 function saveLocalSalaries(salaries: Salary[]) {

@@ -1,5 +1,5 @@
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { MONTHS } from '../../utils/getMonthName';
 
 type Props = {
@@ -31,14 +31,11 @@ function toDisplayDate(value: string) {
 }
 
 export function CustomDatePicker({ label, value, onChange, disabled = false }: Props) {
+  const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const selectedDate = useMemo(() => parseDate(value), [value]);
   const [isOpen, setIsOpen] = useState(false);
   const [viewDate, setViewDate] = useState(selectedDate);
-
-  useEffect(() => {
-    setViewDate(selectedDate);
-  }, [selectedDate]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -67,11 +64,18 @@ export function CustomDatePicker({ label, value, onChange, disabled = false }: P
 
   return (
     <div ref={rootRef} className={`relative grid gap-2 text-sm font-medium text-secondary ${isOpen ? 'z-[1000]' : 'z-10'}`}>
-      {label && <span>{label}</span>}
+      {label && <span id={`${id}-label`}>{label}</span>}
       <button
+        id={id}
         type="button"
         disabled={disabled}
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={() => {
+          setViewDate(selectedDate);
+          setIsOpen((current) => !current);
+        }}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-labelledby={label ? `${id}-label ${id}` : undefined}
         className="glass-input flex h-11 w-full items-center justify-between gap-3 px-3 text-left outline-none disabled:cursor-not-allowed disabled:opacity-60"
       >
         <span className={value ? 'text-primary' : 'text-faint'}>{toDisplayDate(value) || 'Selecione uma data'}</span>
